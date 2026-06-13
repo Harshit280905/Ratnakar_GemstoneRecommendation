@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../api"; 
 import toast from "react-hot-toast";
 import { format } from "date-fns";
 
@@ -9,7 +9,7 @@ export default function History() {
   const [loading, setLoading] = useState(true);
 
   const fetchReadings = () => {
-    axios.get("/api/readings")
+    api.get("/api/readings")
       .then((res) => setReadings(res.data))
       .catch(console.error)
       .finally(() => setLoading(false));

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import toast from "react-hot-toast";
+import api from "../api";
 import { useApp } from "../context/AppContext";
 
 const ZODIAC_SIGNS = [
@@ -84,7 +83,7 @@ export default function Quiz() {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      const { data } = await axios.post("/api/recommend", {
+      const { data } = await api.post("/api/recommend", {
         birthDate: form.birthDate,
         zodiac: form.zodiac,
         intentions: form.intentions,

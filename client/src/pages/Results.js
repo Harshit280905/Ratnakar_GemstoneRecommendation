@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios";
+import api from "../api";
 import toast from "react-hot-toast";
 import { useApp } from "../context/AppContext";
 import GemCard from "../components/GemCard";
@@ -20,7 +20,7 @@ export default function Results() {
 
   const handleSave = async () => {
     try {
-      await axios.post("/api/readings", {
+      await api.post("/api/readings", {
         ...data,
         name: quizData?.name || "Anonymous",
         quizData,

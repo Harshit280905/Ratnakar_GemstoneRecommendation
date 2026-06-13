@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../api";
 
 export default function GemDetail() {
   const { id } = useParams();
@@ -9,7 +9,7 @@ export default function GemDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get(`/api/gemstones/${id}`)
+    api.get(`/api/gemstones/${id}`)
       .then((res) => setGem(res.data))
       .catch(() => navigate("/catalog"))
       .finally(() => setLoading(false));

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../api";
 import GemCard from "../components/GemCard";
 
 const FILTERS = {
@@ -18,7 +18,7 @@ export default function Catalog() {
     if (filters.planet) params.set("planet", filters.planet);
     if (filters.rarity) params.set("rarity", filters.rarity);
 
-    axios.get(`/api/gemstones?${params.toString()}`)
+    api.get(`/api/gemstones?${params.toString()}`)
       .then((res) => setGems(res.data))
       .catch(console.error)
       .finally(() => setLoading(false));
