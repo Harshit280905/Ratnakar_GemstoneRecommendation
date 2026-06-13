@@ -1,0 +1,15 @@
+{
+  "name": "ratnakar-gemstone-app",
+  "version": "1.0.0",
+  "description": "Vedic gemstone recommendation app — 48 hour assignment",
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm start\"",
+    "start:server": "cd server && npm start",
+    "start:client": "cd client && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.3"
+  }
+}
